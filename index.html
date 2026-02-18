@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://telegram.org"></script>
+    <style>
+        body { background: #1c1c1c; color: white; text-align: center; font-family: sans-serif; }
+        input { padding: 10px; border-radius: 5px; border: none; margin: 10px; }
+        button { background: #0088cc; color: white; border: none; padding: 10px 20px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Genshin Showcase</h1>
+    <input type="number" id="uid" placeholder="Enter UID">
+    <button onclick="sendData()">Generate Card</button>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Opens the app to full height
+
+        function sendData() {
+            const uid = document.getElementById('uid').value;
+            if (uid) {
+                // This sends the UID back to the bot
+                tg.sendData(uid);
+                tg.close();
+            }
+        }
+    </script>
+</body>
+</html>
